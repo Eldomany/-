@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام أحسن من امبارح - لوحة الإنجاز اليومية</title>
+<style>
+body {
+    font-family: "Tajawal", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    transition: 0.3s;
+}
+:root {
+    --bg: #f8f9fa;
+    --text: #212529;
+    --primary: #0d6efd;
+    --secondary: #6c757d;
+    --success: #198754;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --card-bg: #ffffff;
+}
+body.dark-mode {
+    --bg: #121212;
+    --text: #eaeaea;
+    --card-bg: #1e1e1e;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+h1, h2 {
+    text-align: center;
+    color: var(--primary);
+}
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+.time-label {
+    font-size: 0.9em;
+    color: var(--secondary);
+}
+.progress-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 10px auto;
+}
+.progress-circle {
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset 0.5s ease;
+}
+.progress-text {
+    position: absolute;
+    top: 38%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+}
+.toggle-btn, .reset-btn {
+    display: block;
+    margin: 15px auto;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.reset-btn {
+    background: var(--danger);
+}
+.toggle-btn:hover, .reset-btn:hover {
+    opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🔥 نظام أحسن من امبارح 🔥</h1>
+<h2>لوحة إنجاز ٤ شهور - التطوير الشامل</h2>
+
+<!-- ===== تطوير الويب ===== -->
+<div class="card">
+    <h3>💻 تطوير الويب</h3>
+    <div class="tasks" data-field="webdev">
+        <div class="task"><input type="checkbox" data-task="html"> HTML </div>
+        <div class="task"><input type="checkbox" data-task="css"> CSS </div>
+        <div class="task"><input type="checkbox" data-task="js"> JavaScript </div>
+        <div class="task"><input type="checkbox" data-task="csharp"> C# </div>
+        <div class="task"><input type="checkbox" data-task="asp"> ASP.NET Core </div>
+        <div class="task"><input type="checkbox" data-task="sql"> Microsoft SQL Server </div>
+    </div>
+    <div class="progress-container">
+        <svg width="100" height="100">
+            <circle cx="50" cy="50" r="50" stroke="#e0e0e0" stroke-width="10" fill="none"/>
+            <circle id="progress-webdev" class="progress-circle" cx="50" cy="50" r="50" stroke="var(--primary)" stroke-width="10" fill="none"/>
+        </svg>
+        <div class="progress-text" id="progress-text-webdev">0%</div>
+    </div>
+</div>
+
+<!-- ===== التسويق ===== -->
+<div class="card">
+    <h3>📈 التسويق</h3>
+    <div class="tasks" data-field="marketing">
+        <div class="task"><input type="checkbox" data-task="digital"> التسويق الرقمي </div>
+        <div class="task"><input type="checkbox" data-task="graphic"> تصميم الجرافيك </div>
+        <div class="task"><input type="checkbox" data-task="ads"> إدارة الحملات الإعلانية </div>
+    </div>
+    <div class="progress-container">
+        <svg width="100" height="100">
+            <circle cx="50" cy="50" r="50" stroke="#e0e0e0" stroke-width="10" fill="none"/>
+            <circle id="progress-marketing" class="progress-circle" cx="50" cy="50" r="50" stroke="var(--success)" stroke-width="10" fill="none"/>
+        </svg>
+        <div class="progress-text" id="progress-text-marketing">0%</div>
+    </div>
+</div>
+
+<!-- ===== التجارة الإلكترونية ===== -->
+<div class="card">
+    <h3>🛒 التجارة الإلكترونية</h3>
+    <div class="tasks" data-field="ecommerce">
+        <div class="task"><input type="checkbox" data-task="store"> إدارة المتجر الإلكتروني </div>
+        <div class="task"><input type="checkbox" data-task="logistics"> الشحن واللوجستيات </div>
+        <div class="task"><input type="checkbox" data-task="payment"> أنظمة الدفع </div>
+    </div>
+    <div class="progress-container">
+        <svg width="100" height="100">
+            <circle cx="50" cy="50" r="50" stroke="#e0e0e0" stroke-width="10" fill="none"/>
+            <circle id="progress-ecommerce" class="progress-circle" cx="50" cy="50" r="50" stroke="var(--warning)" stroke-width="10" fill="none"/>
+        </svg>
+        <div class="progress-text" id="progress-text-ecommerce">0%</div>
+    </div>
+</div>
+
+<!-- ===== المحاسبة ===== -->
+<div class="card">
+    <h3>📊 المحاسبة</h3>
+    <div class="tasks" data-field="accounting">
+        <div class="task"><input type="checkbox" data-task="basics"> أساسيات المحاسبة </div>
+        <div class="task"><input type="checkbox" data-task="taxes"> الضرائب </div>
+        <div class="task"><input type="checkbox" data-task="audit"> التدقيق الداخلي </div>
+    </div>
+    <div class="progress-container">
+        <svg width="100" height="100">
+            <circle cx="50" cy="50" r="50" stroke="#e0e0e0" stroke-width="10" fill="none"/>
+            <circle id="progress-accounting" class="progress-circle" cx="50" cy="50" r="50" stroke="var(--danger)" stroke-width="10" fill="none"/>
+        </svg>
+        <div class="progress-text" id="progress-text-accounting">0%</div>
+    </div>
+</div>
+
+<button class="toggle-btn" onclick="toggleDarkMode()">🌙 تبديل الوضع الليلي/الفاتح</button>
+<button class="reset-btn" onclick="resetProgress()">🔁 تصفير كل التقدم</button>
+</div>
+
+<script>
+// === الحفظ التلقائي في LocalStorage ===
+const allFields = ['webdev','marketing','ecommerce','accounting'];
+
+// عند تحميل الصفحة
+window.onload = function() {
+    allFields.forEach(field => {
+        const saved = JSON.parse(localStorage.getItem(field) || '{}');
+        const checkboxes = document.querySelectorAll(`.tasks[data-field="${field}"] input[type="checkbox"]`);
+        checkboxes.forEach(cb => {
+            if (saved[cb.dataset.task]) cb.checked = true;
+        });
+        updateProgress(field);
+    });
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+    }
+}
+
+// عند تغيير أي مهمة
+document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+        const container = cb.closest('.tasks');
+        const field = container.dataset.field;
+        const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+        const state = {};
+        checkboxes.forEach(c => state[c.dataset.task] = c.checked);
+        localStorage.setItem(field, JSON.stringify(state));
+        updateProgress(field);
+    });
+});
+
+// تحديث التقدم
+function updateProgress(field) {
+    const container = document.querySelector(`.tasks[data-field="${field}"]`);
+    const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+    const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+    const percent = Math.round((completed / checkboxes.length) * 100);
+    const circle = document.getElementById(`progress-${field}`);
+    const text = document.getElementById(`progress-text-${field}`);
+    const radius = 50;
+    const circumference = 2 * Math.PI * radius;
+    circle.style.strokeDasharray = circumference;
+    circle.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+    text.textContent = percent + '%';
+}
+
+// تبديل المود
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+}
+
+// تصفير التقدم
+function resetProgress() {
+    if (!confirm("هل أنت متأكد من تصفير كل التقدم؟")) return;
+    allFields.forEach(field => localStorage.removeItem(field));
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    allFields.forEach(updateProgress);
+}
+</script>
+</body>
+</html>
